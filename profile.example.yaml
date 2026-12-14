@@ -1,0 +1,19 @@
+# Copy vào ~/.config/specrail/profile.yaml (specrail install tự tạo nếu chưa có). KHÔNG commit file profile thật.
+# Secret không ghi ở đây: chỉ ghi tên khoá trong macOS Keychain (*_secret).
+owner:
+  name: ""                       # tên hiển thị
+  jira_account_id: ""            # accountId Jira để gán task
+jira:
+  site: ""                       # ví dụ your-company.atlassian.net
+  via: connector                 # connector | api_token
+  api_token_secret: specrail/jira-api-token
+confluence:
+  space_url: ""                  # trang space để đăng tài liệu đã duyệt
+approval_channel:
+  type: telegram                 # telegram | teams
+  bot_token_secret: specrail/telegram-bot-token
+  content_rule: chỉ tóm tắt + link; không gửi code, secret, dữ liệu cá nhân
+azure_devops:
+  org: ""                        # ví dụ https://dev.azure.com/your-org
+argocd:
+  server: ""

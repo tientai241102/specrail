@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>specrail · Steps</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --color-paper:#f5f5f5; --color-ink:#2d3142; --color-muted:#4f5d75; --color-accent:#bf4520; --font-sans:'Geist',system-ui,sans-serif; --font-serif:'Instrument Serif',serif; --font-mono:'Geist Mono',ui-monospace,monospace; }
+    body { font-family:var(--font-sans); background:var(--color-paper); color:var(--color-ink); min-height:100vh; display:flex; align-items:center; justify-content:center; padding:3rem 2rem; }
+    .frame { max-width:1280px; width:100%; }
+    .eyebrow { font-family:var(--font-mono); font-size:.66rem; font-weight:500; letter-spacing:.18em; text-transform:uppercase; color:var(--color-muted); margin-bottom:.5rem; }
+    h1 { font-family:var(--font-serif); font-size:clamp(1.5rem,2.4vw + .75rem,2rem); font-weight:400; letter-spacing:-.02em; line-height:1.15; color:var(--color-ink); margin-bottom:1.5rem; }
+    .diagram-container { width:100%; overflow-x:auto; }
+    svg { width:100%; min-width:1280px; display:block; }
+    @media print { .diagram-container { overflow-x:visible; } svg { min-width:0; } }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Steps · specrail</p>
+    <h1>Cài một lần mỗi máy, init một lần mỗi repo</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="specrail-install-title specrail-install-desc">
+        <title id="specrail-install-title">Cài và dùng specrail</title>
+        <desc id="specrail-install-desc">Năm bước: clone repo, cài vào máy, init trong từng repo, kiểm tra bằng doctor, cập nhật bằng update.</desc>
+        <defs><pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="rgba(45,49,66,0.10)"/></pattern></defs>
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+        <rect width="100%" height="100%" fill="url(#dots)" opacity="0.55"/>
+
+        <g aria-hidden="true">
+          <rect x="80" y="240" width="224" height="48" fill="rgba(45,49,66,0.05)" data-role="rail" data-step="clone" data-index="1"/>
+          <rect x="304" y="240" width="224" height="48" fill="rgba(45,49,66,0.09)" data-role="rail" data-step="install" data-index="2"/>
+          <rect x="528" y="240" width="224" height="48" fill="rgba(191,69,32,0.08)" data-role="rail" data-step="init" data-index="3" data-focal="true"/>
+          <line x1="528" y1="240" x2="752" y2="240" stroke="#bf4520" stroke-width="1"/>
+          <line x1="528" y1="288" x2="752" y2="288" stroke="#bf4520" stroke-width="1"/>
+          <rect x="752" y="240" width="224" height="48" fill="rgba(45,49,66,0.09)" data-role="rail" data-step="doctor" data-index="4"/>
+          <rect x="976" y="240" width="224" height="48" fill="rgba(45,49,66,0.05)" data-role="rail" data-step="update" data-index="5"/>
+        </g>
+
+        <g font-family="'Geist Mono', monospace" font-size="8" font-weight="600" letter-spacing="0.14em" text-anchor="middle">
+          <text x="192" y="164" fill="#4f5d75" data-role="number" data-step="clone">01</text><line x1="192" y1="184" x2="192" y2="220" stroke="#bfc0c0"/>
+          <text x="416" y="164" fill="#4f5d75" data-role="number" data-step="install">02</text><line x1="416" y1="184" x2="416" y2="220" stroke="#bfc0c0"/>
+          <text x="640" y="164" fill="#bf4520" data-role="number" data-step="init">03</text><line x1="640" y1="184" x2="640" y2="220" stroke="#bf4520"/>
+          <text x="864" y="164" fill="#4f5d75" data-role="number" data-step="doctor">04</text><line x1="864" y1="184" x2="864" y2="220" stroke="#bfc0c0"/>
+          <text x="1088" y="164" fill="#4f5d75" data-role="number" data-step="update">05</text><line x1="1088" y1="184" x2="1088" y2="220" stroke="#bfc0c0"/>
+        </g>
+
+        <g aria-hidden="true" fill="#f5f5f5" stroke-width="1">
+          <circle cx="192" cy="264" r="36" stroke="#2d3142" data-role="medallion" data-step="clone"/>
+          <circle cx="416" cy="264" r="36" stroke="#2d3142" data-role="medallion" data-step="install"/>
+          <circle cx="640" cy="264" r="36" fill="#f5f5f5" stroke="none"/><circle cx="640" cy="264" r="36" fill="rgba(191,69,32,0.08)" stroke="#bf4520" data-role="medallion" data-step="init" data-focal="true"/>
+          <circle cx="864" cy="264" r="36" stroke="#2d3142" data-role="medallion" data-step="doctor"/>
+          <circle cx="1088" cy="264" r="36" stroke="#2d3142" data-role="medallion" data-step="update"/>
+        </g>
+        <g aria-hidden="true" fill="none" stroke="#2d3142" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <g transform="translate(180 252)"><path d="M5 18a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M5 6a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M15 6a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M7 8l0 8"/><path d="M9 18h6a2 2 0 0 0 2 -2v-5"/><path d="M14 14l3 -3l3 3"/></g>
+          <g transform="translate(404 252)"><path d="M5 7l5 5l-5 5"/><path d="M12 19l7 0"/></g>
+          <g transform="translate(628 252)" stroke="#bf4520"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2"/></g>
+          <g transform="translate(852 252)"><path d="M20 8.04l-12.122 12.124a2.857 2.857 0 1 1 -4.041 -4.04l12.122 -12.124"/><path d="M7 13h8"/><path d="M19 15l1.5 1.6a2 2 0 1 1 -3 0l1.5 -1.6"/><path d="M15 3l6 6"/></g>
+          <g transform="translate(1076 252)"><path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4"/><path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4"/></g>
+        </g>
+
+        <g font-family="'Geist', sans-serif" text-anchor="middle">
+          <text x="192" y="360" fill="#2d3142" font-size="12" font-weight="600">Clone</text><text x="192" y="388" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">git clone specrail</text><text x="192" y="408" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">một lần mỗi máy</text>
+          <text x="416" y="360" fill="#2d3142" font-size="12" font-weight="600">specrail install</text><text x="416" y="388" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">skills, agents, hook,</text><text x="416" y="408" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">khối CLAUDE.md, profile</text>
+          <text x="640" y="360" fill="#bf4520" font-size="12" font-weight="600">specrail init</text><text x="640" y="388" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">specs/, changes/, config/,</text><text x="640" y="408" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">git hooks trong repo</text>
+          <text x="864" y="360" fill="#2d3142" font-size="12" font-weight="600">specrail doctor</text><text x="864" y="388" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">kiểm đủ cài đặt,</text><text x="864" y="408" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">hook, quyền, công cụ</text>
+          <text x="1088" y="360" fill="#2d3142" font-size="12" font-weight="600">specrail update</text><text x="1088" y="388" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">git pull rồi cài lại,</text><text x="1088" y="408" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">mọi repo nhận chuẩn mới</text>
+        </g>
+
+        <line x1="40" y1="600" x2="1240" y2="600" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+        <text x="40" y="620" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LEGEND</text>
+        <circle cx="52" cy="640" r="8" fill="rgba(191,69,32,0.08)" stroke="#bf4520"/><text x="68" y="644" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Bước duy nhất làm ở mỗi repo mới</text>
+        <text x="284" y="644" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif" font-style="italic">Thông tin riêng của từng máy (Jira, Confluence, Telegram) nằm ở ~/.config/specrail/profile.yaml, không commit.</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

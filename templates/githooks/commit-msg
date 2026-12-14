@@ -1,0 +1,6 @@
+#!/bin/sh
+# specrail: commit message phải có dạng <type>(UC-NNN): <mô tả>
+root=$(git rev-parse --show-toplevel)
+[ -f "$root/.sdd-skip" ] && exit 0
+check=$(command -v sdd-check || echo "__SDD_CHECK__")
+exec "$check" commit --file "$1"

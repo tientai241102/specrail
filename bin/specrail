@@ -1,0 +1,35 @@
+#!/usr/bin/env python3
+"""specrail — cài chuẩn Spec-Driven Development cho Claude Code trên máy và trong từng repo.
+
+Dùng:
+  specrail install      cài vào máy (skills, agents, hook, khối CLAUDE.md, sdd-check, profile)
+  specrail uninstall    gỡ khỏi máy (giữ profile)
+  specrail init [path]  chuẩn bị một repo: specs/, changes/, config/, git hooks
+  specrail doctor       kiểm cài đặt
+  specrail update       git pull repo specrail rồi cài lại
+"""
+import os
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.realpath(__file__)), "..", "lib"))
+
+from specrail import doctor, install, project  # noqa: E402
+
+COMMANDS = {
+    "install": lambda a: install.install(),
+    "uninstall": lambda a: install.uninstall(),
+    "init": lambda a: project.init(a[0] if a else "."),
+    "doctor": lambda a: doctor.doctor(),
+    "update": lambda a: doctor.update(),
+}
+
+
+def main(argv):
+    if len(argv) < 2 or argv[1] not in COMMANDS:
+        print(__doc__)
+        return 0 if len(argv) > 1 and argv[1] in ("-h", "--help") else 2
+    return COMMANDS[argv[1]](argv[2:]) or 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

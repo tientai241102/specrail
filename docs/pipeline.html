@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quy trình 7 bước · Steps</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --color-paper:#f5f5f5; --color-ink:#2d3142; --color-muted:#4f5d75; --color-accent:#bf4520; --font-sans:'Geist',system-ui,sans-serif; --font-serif:'Instrument Serif',serif; --font-mono:'Geist Mono',ui-monospace,monospace; }
+    body { font-family:var(--font-sans); background:var(--color-paper); color:var(--color-ink); min-height:100vh; display:flex; align-items:center; justify-content:center; padding:3rem 2rem; }
+    .frame { max-width:1280px; width:100%; }
+    .eyebrow { font-family:var(--font-mono); font-size:.66rem; font-weight:500; letter-spacing:.18em; text-transform:uppercase; color:var(--color-muted); margin-bottom:.5rem; }
+    h1 { font-family:var(--font-serif); font-size:clamp(1.5rem,2.4vw + .75rem,2rem); font-weight:400; letter-spacing:-.02em; line-height:1.15; color:var(--color-ink); margin-bottom:1.5rem; }
+    .diagram-container { width:100%; overflow-x:auto; }
+    svg { width:100%; min-width:1280px; display:block; }
+    @media print { .diagram-container { overflow-x:visible; } svg { min-width:0; } }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Steps · specrail</p>
+    <h1>Bảy bước, mỗi tài liệu được duyệt trước bước sau</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="sdd-pipeline-title sdd-pipeline-desc">
+        <title id="sdd-pipeline-title">Bảy bước từ BRD tới PR</title>
+        <desc id="sdd-pipeline-desc">BRD, SRS, ARD, API spec, một agent riêng viết test từ AC, agent khác viết code cho test xanh, rồi review và mở PR.</desc>
+        <defs><pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="rgba(45,49,66,0.10)"/></pattern></defs>
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+        <rect width="100%" height="100%" fill="url(#dots)" opacity="0.55"/>
+
+        <g aria-hidden="true">
+          <rect x="80" y="240" width="160" height="48" fill="rgba(45,49,66,0.05)" data-role="rail" data-step="brd" data-index="1"/>
+          <rect x="240" y="240" width="160" height="48" fill="rgba(45,49,66,0.09)" data-role="rail" data-step="srs" data-index="2"/>
+          <rect x="400" y="240" width="160" height="48" fill="rgba(45,49,66,0.05)" data-role="rail" data-step="ard" data-index="3"/>
+          <rect x="560" y="240" width="160" height="48" fill="rgba(45,49,66,0.09)" data-role="rail" data-step="api" data-index="4"/>
+          <rect x="720" y="240" width="160" height="48" fill="rgba(191,69,32,0.08)" data-role="rail" data-step="test" data-index="5" data-focal="true"/>
+          <line x1="720" y1="240" x2="880" y2="240" stroke="#bf4520" stroke-width="1"/>
+          <line x1="720" y1="288" x2="880" y2="288" stroke="#bf4520" stroke-width="1"/>
+          <rect x="880" y="240" width="160" height="48" fill="rgba(45,49,66,0.09)" data-role="rail" data-step="code" data-index="6"/>
+          <rect x="1040" y="240" width="160" height="48" fill="rgba(45,49,66,0.05)" data-role="rail" data-step="ship" data-index="7"/>
+        </g>
+
+        <g font-family="'Geist Mono', monospace" font-size="8" font-weight="600" letter-spacing="0.14em" text-anchor="middle">
+          <text x="160" y="164" fill="#4f5d75" data-role="number" data-step="brd">01</text><line x1="160" y1="184" x2="160" y2="220" stroke="#bfc0c0"/>
+          <text x="320" y="164" fill="#4f5d75" data-role="number" data-step="srs">02</text><line x1="320" y1="184" x2="320" y2="220" stroke="#bfc0c0"/>
+          <text x="480" y="164" fill="#4f5d75" data-role="number" data-step="ard">03</text><line x1="480" y1="184" x2="480" y2="220" stroke="#bfc0c0"/>
+          <text x="640" y="164" fill="#4f5d75" data-role="number" data-step="api">04</text><line x1="640" y1="184" x2="640" y2="220" stroke="#bfc0c0"/>
+          <text x="800" y="164" fill="#bf4520" data-role="number" data-step="test">05</text><line x1="800" y1="184" x2="800" y2="220" stroke="#bf4520"/>
+          <text x="960" y="164" fill="#4f5d75" data-role="number" data-step="code">06</text><line x1="960" y1="184" x2="960" y2="220" stroke="#bfc0c0"/>
+          <text x="1120" y="164" fill="#4f5d75" data-role="number" data-step="ship">07</text><line x1="1120" y1="184" x2="1120" y2="220" stroke="#bfc0c0"/>
+        </g>
+
+        <g aria-hidden="true" fill="#f5f5f5" stroke-width="1">
+          <circle cx="160" cy="264" r="36" stroke="#2d3142" data-role="medallion" data-step="brd"/>
+          <circle cx="320" cy="264" r="36" stroke="#2d3142" data-role="medallion" data-step="srs"/>
+          <circle cx="480" cy="264" r="36" stroke="#2d3142" data-role="medallion" data-step="ard"/>
+          <circle cx="640" cy="264" r="36" stroke="#2d3142" data-role="medallion" data-step="api"/>
+          <circle cx="800" cy="264" r="36" fill="#f5f5f5" stroke="none"/><circle cx="800" cy="264" r="36" fill="rgba(191,69,32,0.08)" stroke="#bf4520" data-role="medallion" data-step="test" data-focal="true"/>
+          <circle cx="960" cy="264" r="36" stroke="#2d3142" data-role="medallion" data-step="code"/>
+          <circle cx="1120" cy="264" r="36" stroke="#2d3142" data-role="medallion" data-step="ship"/>
+        </g>
+        <g aria-hidden="true" fill="none" stroke="#2d3142" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <g transform="translate(148 252)"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2"/></g>
+          <g transform="translate(308 252)"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2"/><path d="M9 9l1 0"/><path d="M9 13l6 0"/><path d="M9 17l6 0"/></g>
+          <g transform="translate(468 252)"><path d="M21 12a9 9 0 1 0 -8.979 9"/><path d="M3.6 9h16.8"/><path d="M3.6 15h8.9"/><path d="M11.5 3a17 17 0 0 0 0 18"/><path d="M12.5 3a16.992 16.992 0 0 1 2.522 10.376"/><path d="M17.001 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M19.001 15.5v1.5"/><path d="M19.001 21v1.5"/><path d="M22.032 17.25l-1.299 .75"/><path d="M17.27 20l-1.3 .75"/><path d="M15.97 17.25l1.3 .75"/><path d="M20.733 20l1.3 .75"/></g>
+          <g transform="translate(628 252)"><path d="M7 4a2 2 0 0 0 -2 2v3a2 3 0 0 1 -2 3a2 3 0 0 1 2 3v3a2 2 0 0 0 2 2"/><path d="M17 4a2 2 0 0 1 2 2v3a2 3 0 0 0 2 3a2 3 0 0 0 -2 3v3a2 2 0 0 1 -2 2"/></g>
+          <g transform="translate(788 252)" stroke="#bf4520"><path d="M20 8.04l-12.122 12.124a2.857 2.857 0 1 1 -4.041 -4.04l12.122 -12.124"/><path d="M7 13h8"/><path d="M19 15l1.5 1.6a2 2 0 1 1 -3 0l1.5 -1.6"/><path d="M15 3l6 6"/></g>
+          <g transform="translate(948 252)"><path d="M5 7l5 5l-5 5"/><path d="M12 19l7 0"/></g>
+          <g transform="translate(1108 252)"><path d="M5 18a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M5 6a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M15 12a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M7 8l0 8"/><path d="M7 8a4 4 0 0 0 4 4h4"/></g>
+        </g>
+
+        <g font-family="'Geist', sans-serif" text-anchor="middle">
+          <text x="160" y="360" fill="#2d3142" font-size="12" font-weight="600">BRD</text><text x="160" y="388" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">vì sao làm, đo gì,</text><text x="160" y="408" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">ngoài phạm vi</text>
+          <text x="320" y="360" fill="#2d3142" font-size="12" font-weight="600">SRS</text><text x="320" y="388" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">UC, entity, AC</text><text x="320" y="408" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">Given-When-Then</text>
+          <text x="480" y="360" fill="#2d3142" font-size="12" font-weight="600">ARD</text><text x="480" y="388" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">C4 + chuẩn code,</text><text x="480" y="408" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">ADR cho quyết định</text>
+          <text x="640" y="360" fill="#2d3142" font-size="12" font-weight="600">API spec</text><text x="640" y="388" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">OpenAPI +</text><text x="640" y="408" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">sequence diagram</text>
+          <text x="800" y="360" fill="#bf4520" font-size="12" font-weight="600">Agent viết test</text><text x="800" y="388" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">chỉ đọc spec + AC,</text><text x="800" y="408" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">test đỏ trước code</text>
+          <text x="960" y="360" fill="#2d3142" font-size="12" font-weight="600">Code</text><text x="960" y="388" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">agent khác viết,</text><text x="960" y="408" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">làm test xanh</text>
+          <text x="1120" y="360" fill="#2d3142" font-size="12" font-weight="600">Review và PR</text><text x="1120" y="388" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">reviewer mới mỗi vòng,</text><text x="1120" y="408" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">PR kèm bằng chứng</text>
+        </g>
+
+        <line x1="40" y1="600" x2="1240" y2="600" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+        <text x="40" y="620" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LEGEND</text>
+        <circle cx="52" cy="640" r="8" fill="#f5f5f5" stroke="#2d3142"/><text x="68" y="644" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Bước, duyệt xong mới sang bước sau</text>
+        <circle cx="260" cy="640" r="8" fill="rgba(191,69,32,0.08)" stroke="#bf4520"/><text x="276" y="644" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Tách agent: người viết test không viết code</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

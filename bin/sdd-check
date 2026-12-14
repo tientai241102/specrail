@@ -1,0 +1,34 @@
+#!/usr/bin/env python3
+"""sdd-check — kiểm tài liệu SDD, chuẩn code, truy vết AC↔test và commit message.
+
+Dùng:
+  sdd-check doc <file.md> [...]          kiểm cấu trúc BR/UC/ARD/ADR/API/EVIDENCE
+  sdd-check code <path> [--changed] [--lint] [--json]
+  sdd-check trace <repo>                 mọi AC đều có test
+  sdd-check commit "<message>"           hoặc --file .git/COMMIT_EDITMSG
+Exit 0 = đạt, 1 = có ERROR, 2 = dùng sai.
+"""
+import os
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.realpath(__file__)), "..", "lib"))
+
+from sddcheck import code, commit, docs, trace  # noqa: E402
+
+USAGE = __doc__
+
+
+def main(argv):
+    if len(argv) < 2 or argv[1] in ("-h", "--help"):
+        print(USAGE)
+        return 2 if len(argv) < 2 else 0
+    cmd, args = argv[1], argv[2:]
+    handlers = {"doc": docs.run, "code": code.run, "trace": trace.run, "commit": commit.run}
+    if cmd not in handlers:
+        print(f"Lệnh không hợp lệ: {cmd}\n{USAGE}")
+        return 2
+    return handlers[cmd](args)
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

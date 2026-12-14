@@ -1,0 +1,18 @@
+# Config tập trung theo môi trường cho repo này. KHÔNG ghi secret — chỉ ghi tên khoá Keychain (*_secret).
+# Mỗi giá trị ghi `verified: <ngày>` khi đã kiểm bằng lệnh thật; `verified: false` = cần kiểm trước khi dùng.
+version: 1
+services:
+  my-service:                    # đổi thành tên service
+    repo: { project: "", name: "" }
+    pipelines: { build: { id: null, name: "" } }
+    envs:
+      dev:
+        argocd_app: ""
+        namespace: ""
+        public_base_url: ""
+        health_path: /actuator/health
+        signoz_service_name: ""
+        logs_source: ""          # ví dụ: argocd app logs <app>
+        test_account_secret: ""
+        verified: false
+    dependencies: {}             # tên phụ thuộc → base URL theo môi trường dev
