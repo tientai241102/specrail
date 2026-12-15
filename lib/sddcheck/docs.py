@@ -16,10 +16,12 @@ SECTIONS = {
     "ADR": ["Status", "Context", "Options", "Decision", "Consequences", "History"],
     "API": ["Metadata", "Participants", "Sequence Diagram", "Main Sequence", "Error & Timeout Paths",
             "Contract Rules", "History"],
-    "EVIDENCE": ["Summary", "Code", "Build & Deploy", "Acceptance Criteria", "Runtime Check", "Not Checked", "History"],
+    "EVIDENCE": ["Summary", "Code", "Build & Deploy", "Acceptance Criteria", "Runtime Check", "Screenshots",
+                 "Not Checked", "History"],
 }
 CHECKLIST_ROWS = 15
 PLACEHOLDER = re.compile(r"<[^\s<>][^<>\n]{0,78}[^\s<>]>|YYYY-MM-DD|\bNNN\b")
+IMAGE = re.compile(r"!\[[^\]]*\]\(([^)\s]+)\)")
 HISTORY_LINE = re.compile(r"^- v\d+ \(\d{4}-\d{2}-\d{2},")
 
 
@@ -58,6 +60,7 @@ def check(path, rep):
     _title_id(path, lines, rep)
     _placeholders(path, lines, rep)
     _history(path, sections, rep)
+    _images(path, lines, rep)
     if kind == "UC":
         _acceptance(path, sections, rep)
     if kind == "ARD":
@@ -94,6 +97,16 @@ def _placeholders(path, lines, rep):
             continue
         if not fence and PLACEHOLDER.search(re.sub(r"`[^`]*`", "", line)):
             rep.add("ERROR", "DOC", path, no, "còn chỗ trống của template — điền nội dung thật hoặc chuyển vào Open Questions")
+
+
+def _images(path, lines, rep):
+    base = os.path.dirname(os.path.abspath(path))
+    for no, line in enumerate(lines, 1):
+        for target in IMAGE.findall(line):
+            if target.startswith(("http://", "https://")):
+                continue
+            if not os.path.exists(os.path.join(base, target)):
+                rep.add("ERROR", "IMG", path, no, f"ảnh nhúng không tồn tại: {target}")
 
 
 def _history(path, sections, rep):

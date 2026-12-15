@@ -23,6 +23,11 @@
 - **SigNoz:** <link query>, error rate trước <x%> → sau <y%>, p95 trước <a ms> → sau <b ms>
 - **Logs:** <truy vấn và kết quả chính>
 
+## Screenshots
+| Ảnh | Chứng minh | Lúc chụp / môi trường |
+|---|---|---|
+| ![<mô tả>](evidence/<ten-anh>.png) | AC-1 | YYYY-MM-DD HH:MM, dev |
+
 ## Not Checked
 - <mục chưa kiểm và lý do, hoặc "Không có">
 

@@ -13,4 +13,10 @@ Không có bằng chứng thì chưa xong. Mọi khẳng định phải có link
 3. Mục nào không làm được → ghi rõ `Chưa kiểm: <lý do>`. Không được ghi "đã kiểm" khi chưa chạy.
 4. Không dán token, mật khẩu, dữ liệu cá nhân. Dữ liệu mẫu phải ẩn danh.
 5. Lấy domain, app Argo CD, service SigNoz từ `config/environments.yaml`; secret từ kho secret của máy (macOS Keychain), không bao giờ từ file.
-6. `sdd-check doc <file>` phải pass.
+6. **Ảnh chụp** trong mục `## Screenshots`, lưu ở `changes/<tên>/evidence/*.png`, nhúng bằng `![...](evidence/x.png)`:
+   - **Bắt buộc** khi AC có phần nhìn thấy được (màn hình app/web, email, thông báo) hoặc khi trạng thái chỉ thấy trên UI (Argo CD app Healthy, trace/biểu đồ SigNoz).
+   - Chụp bằng trình duyệt (Claude in Chrome hoặc browser pane) hoặc `diagram-png` cho biểu đồ trước/sau tự vẽ; ảnh ≥ 1280 px chiều ngang.
+   - Mỗi ảnh có chú thích một dòng: **chứng minh AC nào**, chụp lúc nào, ở môi trường nào.
+   - **Che trước khi lưu**: token, mật khẩu, email, số điện thoại, tên khách hàng, số thẻ. Không chụp màn hình đăng nhập.
+   - Không có ảnh thì ghi `Không có — <lý do>` (ví dụ: AC chỉ là API, đã có request/response).
+7. `sdd-check doc <file>` phải pass (kiểm cả việc file ảnh nhúng có tồn tại).
