@@ -6,7 +6,7 @@ MARK_START = "<!-- specrail:start -->"
 MARK_END = "<!-- specrail:end -->"
 HOOK_FILE = os.path.join(ROOT, "hooks", "sdd_guard.py")
 HOOK_MATCHER = "Edit|Write|MultiEdit|NotebookEdit|Bash"
-BINARIES = ("sdd-check", "specrail")
+BINARIES = ("sdd-check", "specrail", "diagram-png")
 
 
 def home():

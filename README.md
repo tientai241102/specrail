@@ -11,6 +11,7 @@ Hình: [cài đặt](docs/install.html) · [quy trình 7 bước](docs/pipeline.
 | `agents/` | Subagent `test-writer` (viết test từ AC) và `sdd-reviewer` (review độc lập mỗi vòng) |
 | `hooks/sdd_guard.py` | Hook PreToolUse: chặn sửa code khi chưa có spec được duyệt, chỉ `test-writer` được sửa test, chặn lệnh phá hoại |
 | `bin/sdd-check` | Kiểm tự động: `doc`, `code`, `trace`, `commit` |
+| `bin/diagram-png` | Xuất hình diagram-design (.html) ra PNG 2x để nhúng vào .md (cần Chrome) |
 | `claude/CLAUDE.block.md` | Khối quy tắc chèn vào `~/.claude/CLAUDE.md` (có đánh dấu, gỡ được) |
 | `templates/` | Khung repo (`specs/`, `changes/`, `config/environments.yaml`) và git hook |
 | `configs/` | ESLint và Checkstyle theo chuẩn `std-code` |

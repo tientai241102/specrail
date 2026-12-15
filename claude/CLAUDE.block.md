@@ -16,4 +16,4 @@ Chuẩn nằm ở repo specrail (skill `std-*` trong `~/.claude/skills`, subagen
 
 **Truy vết:** commit `<type>(UC-NNN): ...` (`sdd-check commit`); test tên `UC-NNN / AC-n` (`sdd-check trace`); hàm nghiệp vụ có `Implements: UC-NNN / AC-n`; mỗi tài liệu có `## History`.
 
-**Nguyên tắc:** rule về tiền, quyền, pháp lý, kiến trúc → hỏi người, không tự đoán. Tự tìm (code, wiki, ticket, log) trước khi hỏi. Viết vừa đủ, gạch đầu dòng ngắn có nhãn in đậm, không đoạn văn dài; brownfield chỉ làm cho module đang sửa. Tài liệu có hình vẽ khi hình rõ hơn chữ.
+**Nguyên tắc:** rule về tiền, quyền, pháp lý, kiến trúc → hỏi người, không tự đoán. Tự tìm (code, wiki, ticket, log) trước khi hỏi. Viết vừa đủ, gạch đầu dòng ngắn có nhãn in đậm, không đoạn văn dài; brownfield chỉ làm cho module đang sửa. Tài liệu có hình vẽ (skill `diagram-design`) khi hình rõ hơn chữ; **hình phải xuất PNG bằng `diagram-png <hinh.html>` và nhúng vào file .md** (`![tiêu đề](../diagrams/x.png)`), không chỉ để link HTML.

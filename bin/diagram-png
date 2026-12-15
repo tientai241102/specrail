@@ -1,0 +1,66 @@
+#!/usr/bin/env python3
+"""diagram-png — xuất hình diagram-design (.html) ra PNG 2x để nhúng vào file .md.
+
+Dùng: diagram-png <hinh.html> [ra.png]
+- Tách SVG bằng scripts/export_svg.py của skill diagram-design (nếu có), rồi chụp bằng Chrome headless.
+- In ra dòng markdown để dán: ![tiêu đề](đường-dẫn.png)
+"""
+import os
+import re
+import shutil
+import subprocess
+import sys
+
+EXPORT_SVG = os.path.expanduser("~/.claude/skills/diagram-design/scripts/export_svg.py")
+CHROME_CANDIDATES = ("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+                     "/Applications/Chromium.app/Contents/MacOS/Chromium")
+
+
+def find_chrome():
+    for path in CHROME_CANDIDATES:
+        if os.path.exists(path):
+            return path
+    return shutil.which("google-chrome") or shutil.which("chromium") or shutil.which("chromium-browser")
+
+
+def to_svg(html, svg):
+    if not os.path.exists(EXPORT_SVG):
+        return html
+    res = subprocess.run([sys.executable, EXPORT_SVG, html, svg], capture_output=True, text=True)
+    return svg if res.returncode == 0 else html
+
+
+def size_of(path):
+    m = re.search(r'viewBox="0 0 (\d+) (\d+)"', open(path, encoding="utf-8").read())
+    return (int(m.group(1)), int(m.group(2))) if m else (1280, 720)
+
+
+def title_of(html):
+    m = re.search(r"<title[^>]*>([^<]+)</title>", open(html, encoding="utf-8").read())
+    return m.group(1).strip() if m else "Hình"
+
+
+def main(argv):
+    if len(argv) < 2 or not argv[1].endswith(".html"):
+        print(__doc__)
+        return 2
+    html = os.path.abspath(argv[1])
+    png = os.path.abspath(argv[2]) if len(argv) > 2 else html[:-5] + ".png"
+    chrome = find_chrome()
+    if not chrome:
+        print("Không tìm thấy Chrome/Chromium để chụp hình.")
+        return 1
+    src = to_svg(html, html[:-5] + ".svg")
+    width, height = size_of(src)
+    subprocess.run([chrome, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=2",
+                    f"--window-size={width},{height}", "--virtual-time-budget=4000", f"--screenshot={png}",
+                    "file://" + src], capture_output=True, text=True)
+    if not os.path.exists(png):
+        print("Chụp hình thất bại.")
+        return 1
+    print(f"![{title_of(html)}]({os.path.relpath(png)})")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

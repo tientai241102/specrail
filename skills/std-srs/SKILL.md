@@ -30,3 +30,4 @@ Hệ thống đang chạy nằm ở `specs/`. Thay đổi mới nằm ở `chang
 7. Brownfield: reverse-engineer UC/entity từ code, DB, log, đánh dấu `legacy-unverified` cho đến khi nghiệp vụ xác nhận.
 8. Vừa đủ: vòng đầu Main Flow + AC chính; bổ sung khi review/test/feedback.
 9. `sdd-check doc <file>` phải pass.
+10. Có `specs/use-cases/README.md` làm mục lục SRS: hình tổng quan use case (PNG qua `diagram-png`, nhúng bằng `![...]`) + bảng UC.

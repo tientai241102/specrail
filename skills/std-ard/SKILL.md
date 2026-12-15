@@ -9,7 +9,7 @@ Trả lời **xây thế nào để không vỡ**. Mỗi quyết định phải 
 
 ## Quy tắc
 1. Copy `template.md` vào `specs/architecture/ARD-<NNN>-<slug>.md`.
-2. **C4 bắt buộc 3 mức** (Context, Container, Component cho phần thay đổi). Vẽ bằng skill `c4-architecture` hoặc `diagram-design`, lưu file trong `specs/diagrams/`. Cấp Code không bắt buộc.
+2. **C4 bắt buộc 3 mức** (Context, Container, Component cho phần thay đổi). Vẽ bằng skill `c4-architecture` hoặc `diagram-design`, lưu file trong `specs/diagrams/`, xuất PNG bằng `diagram-png` và nhúng ảnh vào ARD. Cấp Code không bắt buộc.
 3. **System Design Checklist** trong template: mọi dòng phải có câu trả lời cụ thể hoặc `N/A — <lý do>`. Không được bỏ trống. Đây là phần reviewer soi kỹ nhất.
 4. Mọi lựa chọn có đánh đổi (DB, sync/async, cache, thư viện mới, pattern) → một ADR trong `specs/adr/ADR-NNN-<slug>.md` theo `template-adr.md` (MADR rút gọn), ghi phương án đã loại và lý do.
 5. Kiến trúc trong service: Controller → Service (interface) → Repository (interface) → DB; logic nghiệp vụ không phụ thuộc framework/DB (ports & adapters khi có tích hợp ngoài).
